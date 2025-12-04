@@ -1,0 +1,126 @@
+<div class="entries-list-container">
+  <div class="header">
+    <h1>Movements</h1>
+    <div class="header-buttons">
+      <button class="btn btn-secondary" (click)="goToDashboard()">📊 Dashboard</button>
+      <button class="btn btn-back" (click)="goBack()">← Back</button>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <p>Loading movements...</p>
+  </div>
+
+  <div *ngIf="!loading" class="content">
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+      <div class="card summary-card">
+        <h3>Total Income</h3>
+        <p class="amount income">{{ formatCurrency(incomeTotal) }}</p>
+      </div>
+      <div class="card summary-card">
+        <h3>Total Expenses</h3>
+        <p class="amount expense">{{ formatCurrency(expenseTotal) }}</p>
+      </div>
+      <div class="card summary-card">
+        <h3>Total Investments</h3>
+        <p class="amount investment">{{ formatCurrency(investmentTotal) }}</p>
+      </div>
+      <div class="card summary-card">
+        <h3>Emergency Fund</h3>
+        <p class="amount emergency">{{ formatCurrency(emergencyFundTotal) }}</p>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="filter-group">
+        <button 
+          [class.active]="selectedFilter === 'all'" 
+          (click)="setFilter('all')"
+          class="btn btn-filter">
+          All
+        </button>
+        <button 
+          [class.active]="selectedFilter === MovementType.Income" 
+          (click)="setFilter(MovementType.Income)"
+          class="btn btn-filter">
+          Income
+        </button>
+        <button 
+          [class.active]="selectedFilter === MovementType.Expense" 
+          (click)="setFilter(MovementType.Expense)"
+          class="btn btn-filter">
+          Expenses
+        </button>
+        <button 
+          [class.active]="selectedFilter === MovementType.Investment" 
+          (click)="setFilter(MovementType.Investment)"
+          class="btn btn-filter">
+          Investments
+        </button>
+        <button 
+          [class.active]="selectedFilter === MovementType.EmergencyFund" 
+          (click)="setFilter(MovementType.EmergencyFund)"
+          class="btn btn-filter">
+          Emergency Fund
+        </button>
+      </div>
+
+      <div class="sort-group">
+        <label for="sortSelect">Sort by:</label>
+        <select 
+          id="sortSelect"
+          [(ngModel)]="sortBy" 
+          (change)="setSortBy(sortBy)"
+          class="select">
+          <option value="date">Date (Newest)</option>
+          <option value="amount">Amount (Highest)</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" (click)="addNewEntry()">+ Add Movement</button>
+    </div>
+
+    <!-- Movements Table -->
+    <div class="entries-table-wrapper">
+      <table class="entries-table" *ngIf="filteredMovements.length > 0">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let movement of filteredMovements" 
+              [class.income-row]="movement.type === MovementType.Income"
+              [class.expense-row]="movement.type === MovementType.Expense"
+              [class.investment-row]="movement.type === MovementType.Investment"
+              [class.emergency-row]="movement.type === MovementType.EmergencyFund">
+            <td class="type-cell">
+              <span class="badge" [ngClass]="getMovementBadgeClass(movement.type)">
+                {{ getMovementIcon(movement.type) }} {{ movement.type | titlecase }}
+              </span>
+            </td>
+            <td class="description-cell">{{ movement.description }}</td>
+            <td class="category-cell">{{ movement.category || 'N/A' }}</td>
+            <td class="amount-cell">{{ formatCurrency(movement.amount) }}</td>
+            <td class="date-cell">{{ formatDate(movement.date) }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="filteredMovements.length === 0 && !loading" class="empty-state">
+        <p>No movements found. Start by adding a new movement!</p>
+        <button class="btn btn-primary" (click)="addNewEntry()">+ Add Movement</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="month-card" *ngIf="monthData">
+  <h2>{{ monthData.month }}</h2>
+  <div class="summary-grid">
+    <div class="summary-item">
+      <span class="label">Income</span>
+      <span class="value">{{ monthData.income ? (monthData.income | currency) : 'N/A' }}</span>
+    </div>
+    <div class="summary-item">
+      <span class="label">Expenses</span>
+      <span class="value negative">{{ monthData.expenses ? (monthData.expenses | currency) : 'N/A' }}</span>
+    </div>
+    <div class="summary-item">
+      <span class="label">Investments</span>
+      <span class="value">{{ monthData.investments ? (monthData.investments | currency) : 'N/A' }}</span>
+    </div>
+    <div class="summary-item">
+      <span class="label">Emergency Fund Change</span>
+      <span class="value">{{ monthData.emergencyFundChange ? (monthData.emergencyFundChange | currency) : 'N/A' }}</span>
+    </div>
+  </div>
+</div>
